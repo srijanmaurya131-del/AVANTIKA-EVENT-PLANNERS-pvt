@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Avantika Event Planner - Cosmic Grandeur Showcase</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#d4af37",
+                        spark: "#FF8C00",
+                        "background-dark": "#000000",
+                        "surface-dark": "#111111",
+                        "text-light": "#333333",
+                        "text-dark": "#F5F5F5",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        body: ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        'lg': "1rem",
+                        'xl': "1.5rem",
+                        '2xl': "2rem"
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body { font-family: 'Playfair Display', serif; }
+        h1, h2, h3, h4, h5, h6, .font-display { font-family: 'Playfair Display', serif; }
+        
+        .portal { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .portal:hover { flex-grow: 3; }
+        .portal-bg { transition: transform 0.7s ease; }
+        .portal:hover .portal-bg { transform: scale(1.05); }
+        
+        .glass-card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 140, 0, 0.2);
+        }
+        
+        .glow-btn {
+            box-shadow: 0 0 20px rgba(255, 140, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.8);
+            transform: translateY(-2px);
+        }
+        
+        #animationCanvas {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100vw;
+            min-height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-transparent text-text-dark transition-colors duration-300 antialiased selection:bg-spark selection:text-black">
+    <canvas id="animationCanvas"></canvas>
+
+    <header class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#home" class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-black flex items-center justify-center border border-spark overflow-hidden shadow-[0_0_15px_rgba(255,140,0,0.3)]">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgsSeKLaAFX9NE9mJa0TOUJVhOJ5hQ_NDH7rYHpPLky1RLQeValYDpbt8f1P1zScO5oUGfLb-ESWfSLNzCNBrFMrm_mIXpKB46Dc_50ADRFDVi-rLQOs28t4jQikJU8nZRTDAOCsN9FZD3WKXLr3b6Ts28s4AAFnNsK4Ke7SoL5cEhsSg7eQ0RHcmcx75SM5flkG5Mb1l3wrI77-wGAhHuHZQkGd6AOAPuGeawZjMj9sScs4IeLnNZNsyMI09zoEjrSw" alt="Avantika Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-xl tracking-[0.3em] text-white uppercase">Avantika</span>
+                        <span class="text-[10px] uppercase tracking-[0.4em] text-spark">Event Planner</span>
+                    </div>
+                </a>
+                <nav class="hidden md:flex space-x-10">
+                    <a class="text-gray-400 hover:text-spark transition-colors text-sm tracking-widest uppercase" href="#home">Home</a>
+                    <a class="text-gray-400 hover:text-spark transition-colors text-sm tracking-widest uppercase" href="#services">Services</a>
+                    <a class="text-gray-400 hover:text-spark transition-colors text-sm tracking-widest uppercase" href="#showcase">Showcase</a>
+                    <a class="text-gray-400 hover:text-spark transition-colors text-sm tracking-widest uppercase" href="#contact">Contact</a>
+                    
+                    <div class="flex items-center gap-4 ml-4 border-l border-white/10 pl-6">
+                        <a href="https://www.instagram.com/ankitkmaurya123?igsi=OXF2dzFuaTQ1bWhx" target="_blank" class="text-gray-400 hover:text-spark transition-colors flex items-center" aria-label="Instagram">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-spark transition-colors flex items-center" aria-label="Facebook">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+                        </a>
+                    </div>
+                </nav>
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-400 hover:text-spark focus:outline-none"><span class="material-icons">menu</span></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/70"></div>
+            </div>
+            <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-20">
+                <span class="text-spark font-bold tracking-[0.5em] uppercase text-sm mb-6 block drop-shadow-lg">Our Cinematic Portfolio</span>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-bold mb-8 text-white tracking-wide drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]">Magic in Motion</h1>
+                <p class="text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto font-light tracking-wide leading-relaxed">
+                    Relive the grand entries, spectacular fireworks, and unforgettable moments we've crafted for our beautiful couples across the cosmos.
+                </p>
+                <div class="mt-16 animate-bounce">
+                    <span class="material-icons text-spark text-4xl opacity-70">keyboard_arrow_down</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-24 px-4 max-w-[1400px] mx-auto bg-black/80">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-widest uppercase">The Portals of Joy</h2>
+                <div class="h-px bg-gradient-to-r from-transparent via-spark to-transparent max-w-md mx-auto mt-6 opacity-50"></div>
+            </div>
+            <div class="flex flex-col md:flex-row h-[70vh] gap-4 w-full mb-4">
+                <div class="portal flex-1 relative rounded-2xl overflow-hidden cursor-pointer group border border-white/10 hover:border-spark/50">
+                    <img alt="Haldi Celebration" class="portal-bg absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCstcHapeIiS0G1CKid7WylLYawwalPLxn8gGXKDc9Z_So1F26OYlWAyRVSYg3a3nqTsKQJ8R0okXMdPAM82L-SRWSZU9LEuJiDtIL_ng4kNM7piLUWxVz4fH6Ys0o6t4nwYeqI1uK5IIelbT0Sg9e1QOaRl3QChctm-LN7AFYCDkZBuuEya_UTC6TEoWhCjNvfxhiP2_0jyI9CDStXN4IyHteNNuiLgDwWUBiFeMYdPVlG5LWgOEu">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                        <h3 class="font-display font-bold text-3xl md:text-4xl text-white mb-2 rotate-0 md:-rotate-90 md:origin-bottom-left md:absolute md:bottom-12 md:left-12 group-hover:rotate-0 group-hover:relative group-hover:bottom-auto group-hover:left-auto transition-all duration-500 whitespace-nowrap">The Haldi</h3>
+                        <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 mt-4">
+                            <p class="text-gray-300 text-sm md:text-base">Vibrant yellows and joyous beginnings. Explore our gallery of turmeric-kissed celebrations.</p>
+                            <a href="https://app.notion.com/p/HALDI-CEREMONY-32ed4debac3280a9afb3cb4d0975b27e?source=copy_link" target="_blank" class="mt-4 inline-block px-6 py-2 border border-spark text-spark hover:bg-spark hover:text-black rounded-full text-sm tracking-wider uppercase transition-colors">Enter Portal</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="portal flex-1 relative rounded-2xl overflow-hidden cursor-pointer group border border-white/10 hover:border-spark/50">
+                    <img alt="Mehndi Ceremony" class="portal-bg absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv2JYbbH5B-KDDq_jZnawK7Xu1zLqQJC8-KakpUbaKg20W_GfJ51AXJhNrsYX2vqCOWXEYuAfKRryw21ZAyYbYd3JKL76CSq92ElzNZbnMFM72QBm1KBrAmJMlAJP4weNnyT8mj3fz-Z-FdwNzuOg6JlZDT7ZkvVqZg_1aFhiYiLicP10eSj7ZUIwURqOvzjA_KK2PzLp77DHLDkqKH-VDobO7pA-x6UQwUyTbPqKdSL299t4OmpbC">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                        <h3 class="font-display font-bold text-3xl md:text-4xl text-white mb-2 rotate-0 md:-rotate-90 md:origin-bottom-left md:absolute md:bottom-12 md:left-12 group-hover:rotate-0 group-hover:relative group-hover:bottom-auto group-hover:left-auto transition-all duration-500 whitespace-nowrap">The Mehndi</h3>
+                        <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 mt-4">
+                            <p class="text-gray-300 text-sm md:text-base">Intricate designs and enchanting evenings filled with music and dance.</p>
+                            <a href="https://app.notion.com/p/MEHNDI-3c5d4debac328097a3bedb797b2fee52?source=copy_link" target="_blank" class="mt-4 inline-block px-6 py-2 border border-spark text-spark hover:bg-spark hover:text-black rounded-full text-sm tracking-wider uppercase transition-colors">Enter Portal</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="portal flex-1 relative rounded-2xl overflow-hidden cursor-pointer group border border-white/10 hover:border-spark/50">
+                    <img alt="Marriage Ceremony" class="portal-bg absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTc8RDlVG965hiM-C7FURFwiJeNNAsOLm5j0_9Wv8FKsRdlqfDKQcrz09BbI0E1omxUAz7Rryx5fMgbw29qbr49g9fUm8c04bw1MqKVolxDXCLseeXRkuwdbLwknEpztFwMWTRgFkyElhXnjE98S0YU9rXv9WVs6dDkPBPOO0XgUhggZu2yd9qD_AStLv5NGeE8dvdSzT-eo9ZxfddXacZFc6vz02lm-FZrMYCl6mtRXst98cPZKgm">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                        <h3 class="font-display font-bold text-3xl md:text-4xl text-white mb-2 rotate-0 md:-rotate-90 md:origin-bottom-left md:absolute md:bottom-12 md:left-12 group-hover:rotate-0 group-hover:relative group-hover:bottom-auto group-hover:left-auto transition-all duration-500 whitespace-nowrap">The Marriage</h3>
+                        <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 mt-4">
+                            <p class="text-gray-300 text-sm md:text-base">The grand culmination. Sacred vows amidst majestic decor and spectacular celebrations.</p>
+                            <a href="https://app.notion.com/p/MARRIAGE-FUNTIONS-330d4debac3280fabf46c28d40d8aac0?source=copy_link" target="_blank" class="mt-4 inline-block px-6 py-2 border border-spark text-spark hover:bg-spark hover:text-black rounded-full text-sm tracking-wider uppercase transition-colors">Enter Portal</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row h-[70vh] gap-4 w-full">
+                <div class="portal flex-1 relative rounded-2xl overflow-hidden cursor-pointer group border border-white/10 hover:border-spark/50">
+                    <img alt="Ring Ceremony" class="portal-bg absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp8lla63W3-KE4EzqK7qMQqsvhba6tIQ22gOvGWxZ53Z69ymxVl6-MKv7SrKiESHMU9WpAupHTZgmqCijqxwixS8nat_S-nIInV7REiLmnNg8GhG4t5tQis5V1zyS-2fP8tpMDudFANarNg-OS0R8I3wfrAXDzKKn48H6QXpuY9EyVOgWUru6ZLJrfoyKWDnueVOTcM9LXqXJCvba47X3-x7x-29WZOtx6NDpDzqiOFgXe_iTEigzD">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                        <h3 class="font-display font-bold text-3xl md:text-4xl text-white mb-2 rotate-0 md:-rotate-90 md:origin-bottom-left md:absolute md:bottom-12 md:left-12 group-hover:rotate-0 group-hover:relative group-hover:bottom-auto group-hover:left-auto transition-all duration-500 whitespace-nowrap">Ring Ceremony</h3>
+                        <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 mt-4">
+                            <p class="text-gray-300 text-sm md:text-base">The first promise. Elegant engagements and glittering beginnings under the stars.</p>
+                            <button class="mt-4 px-6 py-2 border border-spark text-spark hover:bg-spark hover:text-black rounded-full text-sm tracking-wider uppercase transition-colors">Enter Portal</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="portal flex-1 relative rounded-2xl overflow-hidden cursor-pointer group border border-white/10 hover:border-spark/50">
+                    <img alt="House Decorations" class="portal-bg absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAERYBBdIZ0-S5sSXE9UCn_4ZO-0KycrfcKKB8XkXgggQHCcMgWYSz1Khaq502FdkAkqftz2k3AlvC8XXCXWECaUSRhFA3CO5nn37fDYaODgizxjwFqIOYe6UjNMK_jlkg-hZDwnD6A_87rlbk3ttqc08kQf9Hr470t_52egN5BgN9QSa69vB-npbaXGdXUSriK9i6V3Dr3M6yYJVdM_Bnqpboqmm3QQ2cRBVD30tb2bwz1yi6-wAag">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                        <h3 class="font-display font-bold text-3xl md:text-4xl text-white mb-2 rotate-0 md:-rotate-90 md:origin-bottom-left md:absolute md:bottom-12 md:left-12 group-hover:rotate-0 group-hover:relative group-hover:bottom-auto group-hover:left-auto transition-all duration-500 whitespace-nowrap">House Decorations</h3>
+                        <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 mt-4">
+                            <p class="text-gray-300 text-sm md:text-base">Transforming your sanctuary. Floral canopies and radiant illumination for intimate moments.</p>
+                            <a href="https://app.notion.com/p/SHADI-WALA-GHAR-3c5d4debac3280cf9df2fe83a58c6301?source=copy_link" target="_blank" class="mt-4 inline-block px-6 py-2 border border-spark text-spark hover:bg-spark hover:text-black rounded-full text-sm tracking-wider uppercase transition-colors">Enter Portal</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="portal flex-1 relative rounded-2xl overflow-hidden cursor-pointer group border border-white/10 hover:border-spark/50">
+                    <img alt="Vanguard Tools" class="portal-bg absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXKTfsuEaNAH4TRcpfYH-dNpM_Z9ZidAsPoMIHaDCcEyJceYka2l19p6jVuxGL4R_zZFr8tnQgDrGlGouHIrPDMKU6KTYrOsUeXoGX_k-1VNiAAx9CWVKFKURu8lyBnClsAy9ewlRbgPiZ0c1W-4CNVDuEzwmZqZkL4eqzCadzZHO6bcJI1E8zznVdRA-KmM-wzk87Q9guKeSp2XuSG98lCUXuxBjVwCwNtbq6f03fC0KaW568eIJj">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                        <h3 class="font-display font-bold text-3xl md:text-4xl text-white mb-2 rotate-0 md:-rotate-90 md:origin-bottom-left md:absolute md:bottom-12 md:left-12 group-hover:rotate-0 group-hover:relative group-hover:bottom-auto group-hover:left-auto transition-all duration-500 whitespace-nowrap">Vanguard Tools</h3>
+                        <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 mt-4">
+                            <p class="text-gray-300 text-sm md:text-base">State-of-the-art cold pyrotechnics and special effects for breathtaking grand entries.</p>
+                            <a href="https://app.notion.com/p/EVENTS-BY-AVANTIKA-EVENT-PLANNER-S-7bb43fb16d3e415ca5e53f9b336b6b9b?source=copy_link" target="_blank" class="mt-4 inline-block px-6 py-2 border border-spark text-spark hover:bg-spark hover:text-black rounded-full text-sm tracking-wider uppercase transition-colors">Enter Portal</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="showcase" class="py-24 px-4 max-w-[1400px] mx-auto bg-black/80 relative">
+            <div class="absolute inset-0 z-0 flex opacity-25 pointer-events-none overflow-hidden backdrop-blur-md" style="background-blend-mode: overlay;">
+                <div class="flex-1 h-full"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbYc2KoXH9wYZa9TVMFv6YFGMzSeLNFnjU_yiWcYdSrEm9RZfji76xinNi1nBCFHUZmreZ_OUN80KGstuTWob2PTiUQz-ZMgCZ8sMVhCm3hJQQ0DGrOsG83FxgNkgzT4OLDCVfPL_aySxdJKEIEVI16EZsNz4ioPHeJ2Fsn79L28rQPTDIit3nfDvRZwwFnLdPk7_VJCTflvKBUlhVwAO4ujXzFZxftBcE3tbl1-Wnl9u-kyLeP9vZa28uKcb75ObPBA" class="w-full h-full object-cover"></div>
+                <div class="flex-1 h-full"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU8j5wWIu_S3VqQ2Hpdyze2ZI8FZ130GxFboIZHbbza-yho7lrGXZlwWlO91iHHuIY2b5rXMLMTbr_P0eemvHKL80vSZEQjB9xDCo3P9UJfWw8DLG4m0ImcMT5UJT8gRF6s9zyhxrM7a7QnyvhdFLfrQpWJ--RoPtYB7jGBae-kbLwjRAANHdr1yorWlnHWCPCHByRBJRrFIZ-uc7YSiWjDDnHmfiBxDBIsgfv3NaMlrrBCLYeq1sNBs89j9HX2xAroA" class="w-full h-full object-cover"></div>
+                <div class="flex-1 h-full"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkPdsVkbbfJbHytrm6ujeKfFjuFWVt4mKHELGFwrmKiy2iLwkOh2PAEvph7cCKdOhRD73biKM_vavUdv4QZXzpWMhhTlnoSwKx8Mh5do2vrVoV5SutS3j8NerDdU7CoFjAKZGl5Xm-6xbXFpBHZwV2g7gSxeqckla_dtg8yX9EkxJ0XEQhjFKDZoVL0P4Iq1S6SlU1WPNJ9uT8FXtiEAmUkqK4LVQbkLsyKAaMDKWX39vmfOybPBJUl6aw1jpgd86LCA" class="w-full h-full object-cover"></div>
+            </div>
+            <div class="text-center mb-16 relative">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-widest uppercase">Cinematic Reels</h2>
+                <div class="h-px bg-gradient-to-r from-transparent via-spark to-transparent max-w-md mx-auto mt-6 opacity-50"></div>
+                <p class="text-gray-400 mt-6 text-lg max-w-2xl mx-auto font-light">Experience the grandeur and emotion in motion.</p>
+                <div class="flex justify-center gap-4 mt-8 mb-4">
+                    <button class="w-10 h-10 rounded-full border border-spark/30 flex items-center justify-center text-spark hover:bg-spark hover:text-black transition-all"><span class="material-icons">chevron_left</span></button>
+                    <button class="w-10 h-10 rounded-full border border-spark/30 flex items-center justify-center text-spark hover:bg-spark hover:text-black transition-all"><span class="material-icons">chevron_right</span></button>
+                </div>
+            </div>
+            <div class="flex overflow-x-auto gap-8 pb-8 scrollbar-hide snap-x snap-mandatory relative">
+                <a href="https://youtu.be/9JCaUA9OSss?si=Wuhl9Cn4xwxhx5Cp" target="_blank" class="block relative rounded-2xl overflow-hidden group aspect-video border border-white/10 hover:border-spark/50 cursor-pointer shadow-2xl min-w-[300px] md:min-w-[600px] snap-center">
+                    <img alt="Grand Entry Video" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105 transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEcPPaGfot10yOPFX60LPIQos5-D54rVQDmQXBENtCyislNBaOk6KNI_HLyJnewmTBwnS9QU_nxt53Q77xcpv_iV52bHsQnZWEHg1QlDT90cdxUq06vpm2jqvWABsAyE_BIb8Rr1v4mBGgFBAaYxWfF3wZKA4ivIwDO2lLURbB71gEcPcPdkq98ruw8LwvfFhiML4tCU8VSmirXmO5QQG4-LMcxwFJNl1Hft3rs-Y7ARrPvvgR0LxmMrAud-Vt8p9B2g">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-black/50 backdrop-blur border border-spark flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(255,140,0,0.5)]">
+                            <span class="material-icons text-spark text-3xl ml-1">play_arrow</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6"><h4 class="text-white font-display font-bold text-xl drop-shadow-md">The Grand Entry</h4></div>
+                </a>
+                <a href="https://youtu.be/vDxS99t6YLw?si=UFZlERpSspUGuRsO" target="_blank" class="block relative rounded-2xl overflow-hidden group aspect-video border border-white/10 hover:border-spark/50 cursor-pointer shadow-2xl min-w-[300px] md:min-w-[600px] snap-center">
+                    <img alt="Fireworks Highlight" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105 transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpc5jWdIW16o5VUCrhFyOgEPQ1891QjuLVrmve0Jls9DCYft61u0RNbDwyOoA-dOaePzsorImVkJ0xNDxXn42ErTUn_Wyq5Y6ZgkhFuY70L3Le2lQK8ChpaRSJ5Ilmtvl_fnaIkz5jsMfCwsFWpkCzpvbeWISkRZZq6BoCSMy5UbyO6Q7iUyRcGZzBJSAn5DoOqYnkZLxfVqPO-x6lT1ebDCCTvQwj_grbWN2Gy7EdConP_ZazcL6_">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-black/50 backdrop-blur border border-spark flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(255,140,0,0.5)]">
+                            <span class="material-icons text-spark text-3xl ml-1">play_arrow</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6"><h4 class="text-white font-display font-bold text-xl drop-shadow-md">Vanguard Displays</h4></div>
+                </a>
+                <a href="https://youtu.be/eqdogUxXeCA?si=-uKT7ajXlRqNrUHF" target="_blank" class="block relative rounded-2xl overflow-hidden group aspect-video border border-white/10 hover:border-spark/50 cursor-pointer shadow-2xl min-w-[300px] md:min-w-[600px] snap-center">
+                    <img alt="Sacred Sangeet" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105 transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBMMK_hiZ-1ZRpYzvsAsVdOLEZsLDzZQBGojwPi9iVEvnjdi0-ntpD14L5C_Kmn8d0Ot3aHepZYKV53vzLY7PhhHrtFVuu1L93RrW3GHwoViXblLFNj-SX2ZdNZIvnVTQPIRUlEQBwlH9SlU-RZoojSBPhvVLo3r1IrkHJk9qNiNk9h2GIDd3un25IKB1jmIikK3FaEQjk7TKBnZQpWVlGebmpbtRAWTx_TLkcZnmYf22CDeKoobdN9uDOq7DzvN8cww">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-black/50 backdrop-blur border border-spark flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(255,140,0,0.5)]">
+                            <span class="material-icons text-spark text-3xl ml-1">play_arrow</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6"><h4 class="text-white font-display font-bold text-xl drop-shadow-md">Sacred Sangeet</h4></div>
+                </a>
+                <a href="https://youtu.be/kN1EVdkYsZk?si=sMeP_UH8P0tKFNoL" target="_blank" class="block relative rounded-2xl overflow-hidden group aspect-video border border-white/10 hover:border-spark/50 cursor-pointer shadow-2xl min-w-[300px] md:min-w-[600px] snap-center">
+                    <img alt="Celestial Varmala" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105 transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaKIklVjFfgU4DZMYdqdAGz12enA0PwMKV1sYknLGtnkdqJmNH0sfqd6NNROrG8JlrZfKX_7nhpnTemZCzK5v77RnDvKFULnSKW5kvEOcnQCXgVclIU_xvjXu9ZyYJ-8S_sC6gDk30oOoBAJZ1kZtQRNtluSDapY0nnbhjYXaQor5-kWfNM3WdXIzHTXc-cKKwJkm3MSiDEVqE1z6SNJ12a2GIGZRLId5hcTs4J0j2fFn9swveZpXJQegkBeR7wcMcxQ">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-black/50 backdrop-blur border border-spark flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(255,140,0,0.5)]">
+                            <span class="material-icons text-spark text-3xl ml-1">play_arrow</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6"><h4 class="text-white font-display font-bold text-xl drop-shadow-md">Celestial Varmala</h4></div>
+                </a>
+                <a href="https://youtu.be/2n2xccre3tY?si=hjnswlTxu-VdRfyT" target="_blank" class="block relative rounded-2xl overflow-hidden group aspect-video border border-white/10 hover:border-spark/50 cursor-pointer shadow-2xl min-w-[300px] md:min-w-[600px] snap-center">
+                    <img alt="Midnight Fireworks" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105 transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrQUh4QdCBlvTTN5UB9Bew74DSO8mh1vtCBzB0svb5Kanwye4ywL1Xp5890hGYF_hfuxUMG916eC37WKxQy8ZG7Jq-Ia0gifYdkglO0j2vUNdNbYF0kTXyGksIng8gFoRN6ze5-9CyKg5EKvzcJDo7vZ-1cmCzsN1WnMuV-xhUs-6YKbKz1KHwUmVB5LpZZr0mtFOauoS6UDuAQoRjmcXRn6jfXw6EZ4YltijFttuhhZHN72fnRfOcD-Q09DtTsN9X7A">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-black/50 backdrop-blur border border-spark flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(255,140,0,0.5)]">
+                            <span class="material-icons text-spark text-3xl ml-1">play_arrow</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6"><h4 class="text-white font-display font-bold text-xl drop-shadow-md">Midnight Fireworks</h4></div>
+                </a>
+            </div>
+        </section>
+
+        <section class="py-24 px-4 bg-black/80">
+            <div class="max-w-[1400px] mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-widest uppercase">The Architects of Celebration</h2>
+                    <div class="h-px bg-gradient-to-r from-transparent via-spark to-transparent max-w-md mx-auto mt-6 opacity-50"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-spark to-primary rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                        <div class="relative rounded-2xl overflow-hidden border border-white/10">
+                            <img alt="Ankit Maurya - CEO" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCewMeERAP2zC8MW3uw9qMQPxtQH4kNQbN0MWV-Qu72J9ZXTj2RckTUoKGzUHqJffo1Ip8LMsHENX1ywrA-84rD8sFceBKlmMnQCgkMurISgcZjYS2r2fdSQvsbipeeN-DwxzEMzrSoff9gl4ci_ymxtqy42UxuhU77lcdMMZ7YHO2_6-Mk4kiPqCxHee3d2yNP9l4DBwTBa_0hmzT-vm91wf9kijdxZ-K_H5I4dWlntIts9EqA8jMlxbqHuRTQWG7V9g">
+                        </div>
+                    </div>
+                    <div class="flex flex-col text-left">
+                        <div class="mb-8">
+                            <span class="material-icons text-spark opacity-50 text-4xl mb-4">format_quote</span>
+                            <p class="text-gray-300 italic text-xl md:text-2xl font-light leading-relaxed font-display">"Banaras has the gods protection and we preserve its tradition with a modern touch"</p>
+                        </div>
+                        <h3 class="text-3xl md:text-4xl font-display font-bold text-white tracking-wider mb-2 uppercase">ANKIT MAURYA</h3>
+                        <p class="text-spark font-bold tracking-[0.3em] uppercase text-sm mb-6">CEO &amp; Founder</p>
+                        <div class="h-px bg-gradient-to-r from-spark to-transparent w-32 mb-8 opacity-50"></div>
+                        <p class="text-gray-400 text-lg leading-relaxed font-light">Ankit is a visionary 30-year-old leader whose relentless hard work and dedication have earned him tremendous acclaim and glowing reviews from clients across the region. Rising from humble beginnings, his journey is a testament to perseverance and passion. He works tirelessly, day and night, to ensure every celebration is perfect. Having built everything from the ground up, he is deeply committed to working just as hard for you to bring your dream event to life.</p>
+                        <div class="mt-10">
+                            <button class="border border-spark/50 text-spark hover:bg-spark hover:text-black px-8 py-3 rounded-full text-sm tracking-widest uppercase transition-all duration-300">Read Full Story</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-24 px-4 bg-black/80 relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-spark/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="max-w-4xl mx-auto relative z-10">
+                <div class="glass-card rounded-3xl p-8 md:p-16 text-center shadow-2xl">
+                    <span class="text-spark font-bold tracking-[0.4em] uppercase text-sm mb-4 block">The Launchpad</span>
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">Initiate Your Dream Sequence</h2>
+                    <p class="text-gray-400 mb-10 text-lg max-w-2xl mx-auto leading-relaxed">Ready to transcend the ordinary? Contact our command center in Varanasi to begin planning your spectacular event.</p>
+                    <a href="https://wa.me/918090700204" target="_blank" class="glow-btn bg-spark text-black font-bold text-lg px-10 py-4 rounded-full tracking-wider uppercase inline-flex items-center gap-3">
+                        Plan Your Event
+                        <span class="material-icons">rocket_launch</span>
+                    </a>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 pt-12 border-t border-white/10 text-left">
+                        <div class="flex flex-col items-center text-center">
+                            <span class="material-icons text-spark text-3xl mb-3">location_on</span>
+                            <h4 class="font-bold text-white tracking-widest uppercase text-sm mb-2">Command Center</h4>
+                            <p class="text-gray-500 text-sm">3/949B kutlupur ramnagar<br>Varanasi, UP 221008</p>
+                        </div>
+                        <div class="flex flex-col items-center text-center">
+                            <span class="material-icons text-spark text-3xl mb-3">phone</span>
+                            <h4 class="font-bold text-white tracking-widest uppercase text-sm mb-2">CONTACT CEO</h4>
+                            <p class="text-gray-500 text-sm">+91 8090700204<br>+91 8429091985</p>
+                        </div>
+                        <div class="flex flex-col items-center text-center">
+                            <span class="material-icons text-spark text-3xl mb-3">email</span>
+                            <h4 class="font-bold text-white tracking-widest uppercase text-sm mb-2">EMAIL US</h4>
+                            <p class="text-gray-500 text-sm">ankitkmaurya123@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="relative h-[60vh] min-h-[500px] bg-black/80 border-t border-white/5 py-24">
+            <div class="relative z-10 max-w-7xl mx-auto px-4 h-full flex items-center">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-spark/30 rounded-2xl blur opacity-50 group-hover:opacity-75 transition duration-1000"></div>
+                        <div class="relative rounded-2xl overflow-hidden border border-spark/30 shadow-[0_0_30px_rgba(255,140,0,0.2)]">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxCP2T3-xdglIm4WlzyaEy-cPUNl1HoCtkZmC9ghnfzqHlTCDptlb4_60DzxXgrOlRXRxfPoURXPeNwAsSZPQWC4kMSwfhzSGmkEosa0duyCWxSMeE5hV77Ex20Fe_KSdnmkLhNv1UxOkDC9HpYBPDntBGEB2IFP3rNrcXdDZNlD3hcMgCHulzB4HZHL8pRGhXQCFd-iBzb8AjNCbooUFsXKuqkrx9tqSWzlX5Z2kaxpKUJCR4V5n6" alt="Varanasi Office Map" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="glass-card p-10 rounded-3xl w-full border-t border-spark/30 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
+                            <span class="material-icons text-spark text-5xl mb-4 animate-pulse">my_location</span>
+                            <h3 class="font-display font-bold text-3xl text-white mb-2 uppercase tracking-widest">Office Coordinates</h3>
+                            <div class="h-px bg-spark w-12 mx-auto mb-6 opacity-50"></div>
+                            <p class="text-gray-300 text-lg mb-8 font-light leading-relaxed">3/949 B ,Kutlupur ,Ramnagar ,Varanasi, Uttar Pradesh 221008<br>India</p>
+                            <a href="https://maps.app.goo.gl/wvs5Zdy6Ltsk2cpG6" target="_blank" class="inline-flex items-center gap-2 border border-spark text-spark hover:bg-spark hover:text-black px-8 py-3 rounded-full text-sm tracking-widest uppercase transition-all duration-300"><span class="material-icons text-sm">map</span>View Map Target</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-black/80 border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <span class="material-icons text-spark text-2xl">celebration</span>
+                <span class="font-display font-bold text-xl tracking-[0.3em] text-white uppercase">Avantika</span>
+            </div>
+            <p class="text-gray-600 text-sm tracking-wider"><br></p>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('animationCanvas');
+        const context = canvas.getContext('2d');
+        
+        const frameCount = 240;
+        const framePrefix = 'frame_';
+        const framePad = 6;
+        
+        const images = [];
+        let imagesLoaded = 0;
+        
+        for (let i = 0; i < frameCount; i++) {
+            const img = new Image();
+            const frameNum = i.toString().padStart(framePad, '0');
+            img.src = `frames/${framePrefix}${frameNum}.jpg`;
+            img.onload = () => {
+                imagesLoaded++;
+                if (imagesLoaded === 1) {
+                    drawFrame(0);
+                }
+            };
+            images.push(img);
+        }
+        
+        function drawFrame(index) {
+            if (images[index] && images[index].complete) {
+                const img = images[index];
+                canvas.width = img.width;
+                canvas.height = img.height;
+                context.drawImage(img, 0, 0);
+            }
+        }
+        
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const maxScrollTop = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollFraction = scrollTop / maxScrollTop;
+            
+            const frameIndex = Math.min(
+                frameCount - 1,
+                Math.floor(scrollFraction * frameCount)
+            );
+            
+            requestAnimationFrame(() => drawFrame(frameIndex));
+        });
+        
+        window.addEventListener('resize', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const maxScrollTop = document.documentElement.scrollHeight - window.innerHeight;
+            
+            let frameIndex = 0;
+            if (maxScrollTop > 0) {
+                const scrollFraction = scrollTop / maxScrollTop;
+                frameIndex = Math.min(
+                    frameCount - 1,
+                    Math.floor(scrollFraction * frameCount)
+                );
+            }
+            drawFrame(frameIndex);
+        });
+    </script>
+</body>
+</html>
