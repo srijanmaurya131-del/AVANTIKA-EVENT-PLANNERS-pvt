@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Avantika Event Planner - Marriage Events</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#d4af37",
+                        spark: "#FF8C00",
+                        "background-dark": "#000000",
+                        "surface-dark": "#111111",
+                        "text-dark": "#F5F5F5",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        body: ["Playfair Display", "serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass-card {
+            background: rgba(24, 16, 8, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .glow-btn {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.55);
+            transition: all 0.3s ease;
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 0 38px rgba(212, 175, 55, 0.85);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body class="bg-black text-text-dark antialiased selection:bg-primary selection:text-black">
+    <header class="fixed top-0 w-full z-50 bg-black/85 backdrop-blur-md border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-h-[44px]">
+                    <div
+                        class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black flex items-center justify-center border border-primary overflow-hidden shadow-[0_0_20px_rgba(212,175,55,0.4)] shrink-0">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBv3c85rJzZDqoHJqAXqEPgfw5yeWPDWuHjMOSJdVm2OsV083ffSI5VY2guZY9-K-EvtSWSsvEnc9E2xM6EZPJXAtNroS4Ar5MMVJOSmOb0m5EOZ-NT-1l8aXCB2qd5Gu_EGfl7jyjqeewy-Xm0UVq7ATAHM_fJJkCOlHgSvlJ4vgzzG1yLsH21rrya6d61L-HtZkR9pd_5WVXZdR6oijF-svg6n6S8gHOCFYJe6rUPg-EPNiY"
+                            alt="Avantika Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-col">
+                        <span
+                            class="font-display font-bold text-base sm:text-xl tracking-[0.2em] sm:tracking-[0.3em] text-white uppercase">Avantika</span>
+                        <span
+                            class="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.4em] text-primary">Marriage
+                            Events</span>
+                    </div>
+                </a>
+                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a class="text-gray-400 hover:text-primary transition-colors text-sm tracking-widest uppercase min-h-[44px] inline-flex items-center"
+                        href="index.html">Home</a>
+                    <a class="text-primary border-b border-primary text-sm tracking-widest uppercase min-h-[44px] inline-flex items-center"
+                        href="#videos">Marriage Events Videos</a>
+                    <a class="text-gray-400 hover:text-primary transition-colors text-sm tracking-widest uppercase min-h-[44px] inline-flex items-center"
+                        href="youtube-showcase.html">More Videos</a>
+                    <a class="text-gray-400 hover:text-primary transition-colors text-sm tracking-widest uppercase min-h-[44px] inline-flex items-center"
+                        href="index.html#contact">Contact</a>
+                    <div class="flex items-center gap-3 ml-2 border-l border-white/10 pl-5">
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+                            title="Open Avantika YouTube Channel"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-full bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white active:scale-95 text-xs tracking-wider uppercase transition-all">
+                            <span class="material-icons text-sm">smart_display</span><span>YouTube</span>
+                        </a>
+                    </div>
+                </nav>
+                <div class="md:hidden flex items-center gap-2">
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+                        aria-label="YouTube Channel"
+                        class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg bg-red-600/20 border border-red-500/40 text-red-400">
+                        <span class="material-icons text-xl">smart_display</span>
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                        class="text-gray-300 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-white/10">
+                        <span id="mobile-menu-icon" class="material-icons">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-black/95 backdrop-blur-xl border-b border-primary/20 px-4 py-6 space-y-2">
+            <a href="index.html"
+                class="block py-3 px-4 rounded-xl text-gray-300 hover:text-primary hover:bg-white/5 text-sm tracking-widest uppercase">Back
+                to Home</a>
+            <a href="#videos"
+                class="block py-3 px-4 rounded-xl text-primary bg-primary/10 border border-primary/20 text-sm tracking-widest uppercase">Marriage
+                Events Videos</a>
+            <a href="youtube-showcase.html"
+                class="block py-3 px-4 rounded-xl text-gray-300 hover:text-primary hover:bg-white/5 text-sm tracking-widest uppercase">More
+                Videos</a>
+            <a href="index.html#contact"
+                class="block py-3 px-4 rounded-xl text-gray-300 hover:text-primary hover:bg-white/5 text-sm tracking-widest uppercase">Book
+                Marriage Event</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Grand Marriage Events Hero -->
+        <section
+            class="relative min-h-[80vh] sm:min-h-[85vh] lg:min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16"
+            data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <div class="absolute inset-0 z-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrANqsyh1aalTKwZnQEK1Dm9XSb8J4YSgoa4q3oaeg7oFf2Y1lpMy5p_xK-BORw80EHTs95ENZgHy4ShhLqm9zubuBvJ9YKzHx7Syng5fEfEStFxRV4iuv_ERCXS6I77HHnLXKUa-uoxxxjCVMfyqWKrdLETYRQwSwnBc1foOcKFyk5uuG3tE6sNc93_wIqF6kzba1eqqTwjUSRrO53BovqPy2M-cQG1fXr6zPZ9DBSgC-5Vd4Q"
+                    alt="Marriage Events Celebration" class="w-full h-full object-cover opacity-65">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black"></div>
+            </div>
+            <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+                <a href="index.html#portals"
+                    class="inline-flex items-center gap-2 text-primary hover:text-white text-xs tracking-[0.25em] sm:tracking-[0.3em] uppercase mb-6 px-5 py-2.5 min-h-[44px] rounded-full bg-black/60 border border-primary/40 active:scale-95 transition-all">
+                    <span class="material-icons text-sm">arrow_back</span><span>All Portals</span>
+                </a>
+                <span
+                    class="text-primary font-bold tracking-[0.22em] sm:tracking-[0.45em] uppercase text-xs sm:text-sm mb-4 block">Royal
+                    Grandeur • Sacred Vows &amp; Fireworks</span>
+                <h1
+                    class="text-[clamp(2.25rem,8vw,5.5rem)] leading-[1.1] font-display font-bold mb-6 text-white tracking-wide drop-shadow-[0_0_35px_rgba(212,175,55,0.45)]">
+                    Marriage Events
+                </h1>
+                <p class="text-base sm:text-xl text-gray-200 max-w-3xl mx-auto font-light leading-relaxed mb-10">
+                    Majestic mandaps, celestial varmala stages, cold-pyro baraat entries, and unforgettable Varanasi
+                    wedding spectacles.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#videos"
+                        class="glow-btn bg-primary text-black font-bold px-7 sm:px-8 py-3.5 min-h-[44px] rounded-full text-xs sm:text-sm tracking-widest uppercase inline-flex items-center gap-2 active:scale-95">
+                        <span class="material-icons">play_circle</span><span>Watch Marriage Events Videos</span>
+                    </a>
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+                        class="border border-red-500/60 bg-black/70 text-red-400 hover:bg-red-600 hover:text-white active:scale-95 px-6 py-3.5 min-h-[44px] rounded-full text-xs sm:text-sm tracking-widest uppercase inline-flex items-center gap-2 transition-all">
+                        <span class="material-icons text-lg">smart_display</span><span>My YouTube Channel</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Royal Highlights Strip -->
+        <section class="py-12 px-4 max-w-6xl mx-auto border-y border-primary/20">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
+                <div class="p-4">
+                    <span class="material-icons text-primary text-3xl mb-2">temple_hindu</span>
+                    <h3 class="text-white font-display font-bold text-lg">Royal Mandaps</h3>
+                    <p class="text-gray-400 text-xs mt-1">Bespoke floral &amp; crystal architecture</p>
+                </div>
+                <div class="p-4">
+                    <span class="material-icons text-primary text-3xl mb-2">local_fire_department</span>
+                    <h3 class="text-white font-display font-bold text-lg">Grand Pyro Entry</h3>
+                    <p class="text-gray-400 text-xs mt-1">Synchronized cold sparkulars</p>
+                </div>
+                <div class="p-4">
+                    <span class="material-icons text-primary text-3xl mb-2">cloud</span>
+                    <h3 class="text-white font-display font-bold text-lg">Celestial Varmala</h3>
+                    <p class="text-gray-400 text-xs mt-1">Dry-ice cloud &amp; lotus stages</p>
+                </div>
+                <div class="p-4">
+                    <span class="material-icons text-primary text-3xl mb-2">auto_awesome</span>
+                    <h3 class="text-white font-display font-bold text-lg">Midnight Finale</h3>
+                    <p class="text-gray-400 text-xs mt-1">Aerial skyburst choreography</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="videos" class="py-16 md:py-24 px-4 max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-primary font-bold tracking-[0.35em] uppercase text-xs block mb-2">Cinematic
+                        Showcase</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Marriage Events Highlights
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base mt-2">Relive our majestic mandaps, celestial varmala
+                        exchanges, and royal baraat entries.</p>
+                </div>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white text-xs tracking-widest uppercase transition-colors shrink-0">
+                    <span class="material-icons text-base">smart_display</span><span>Open YouTube Channel</span>
+                </a>
+            </div>
+
+            <div id="portal-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
+        </section>
+    </main>
+
+    <footer class="bg-[#050505] border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-3 mb-3">
+                <span class="material-icons text-primary text-2xl">celebration</span>
+                <span class="font-display font-bold text-xl tracking-[0.3em] text-white uppercase">Avantika</span>
+            </div>
+            <p class="text-gray-400 text-xs sm:text-sm tracking-wider">Avantika Event Planners • Marriage Events Portal
+                • Varanasi, India</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('mobile-menu-icon');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                const hidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                menuBtn.setAttribute('aria-expanded', hidden ? 'true' : 'false');
+                if (menuIcon) menuIcon.textContent = hidden ? 'close' : 'menu';
+            });
+            mobileMenu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                    if (menuIcon) menuIcon.textContent = 'menu';
+                });
+            });
+        }
+
+        const slots = [
+            { title: 'Marriage Video 1 — Royal Baraat & Entry', ytId: 'vDxS99t6YLw' },
+            { title: 'Marriage Video 2 — Celestial Varmala', ytId: '9JCaUA9OSss' },
+            { title: 'Marriage Video 3 — Grand Mandap & Pheras', ytId: 'ZLPhjyY5o_0' },
+            { title: 'Marriage Video 4 — Midnight Fireworks Show', ytId: 'eqdogUxXeCA' },
+            { title: 'Marriage Video 5 — Full Wedding Cinema', ytId: '' }
+        ];
+
+        function renderSlots() {
+            const grid = document.getElementById('portal-videos-grid');
+            grid.innerHTML = slots.map((slot, idx) => `
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4 ${idx === 4 ? 'md:col-span-2 md:max-w-2xl md:mx-auto md:w-full' : ''}">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-lg font-display font-bold text-white">${slot.title}</h3>
+          <span class="text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/15 text-primary border border-primary/30">${slot.ytId ? `Highlight ${idx + 1}` : 'Coming Soon'}</span>
+        </div>
+        ${slot.ytId ? `
+          <div class="relative aspect-video rounded-xl overflow-hidden bg-black border border-primary/25 shadow-[0_0_25px_rgba(212,175,55,0.12)]">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/${slot.ytId}" title="${slot.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        ` : `
+          <div class="relative aspect-video rounded-xl overflow-hidden bg-gradient-to-br from-[#161108] via-[#090806] to-black border border-primary/30 flex flex-col items-center justify-center p-6 text-center shadow-[inset_0_0_40px_rgba(212,175,55,0.08)]">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.12)_0%,transparent_70%)] pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col items-center">
+              <div class="w-14 h-14 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center mb-3 shadow-[0_0_22px_rgba(212,175,55,0.22)]">
+                <span class="material-icons text-primary text-2xl">movie_filter</span>
+              </div>
+              <span class="text-[10px] uppercase tracking-[0.35em] text-primary/85 font-semibold mb-1.5">Avantika Cinema</span>
+              <p class="font-display font-bold text-base sm:text-lg text-white tracking-wide">Cinematic Highlight &mdash; Coming Soon</p>
+              <div class="w-14 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent mt-3"></div>
+            </div>
+          </div>
+        `}
+      </div>
+    `).join('');
+        }
+
+        renderSlots();
+    </script>
+
+
+</body>
+
+</html>
